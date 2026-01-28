@@ -40,4 +40,13 @@
         <url-pattern>/reset</url-pattern>
     </servlet-mapping>
 
+    <servlet>
+        <servlet-name>AuthProcess</servlet-name>
+        <servlet-class>com.vote.votingapp.LoginServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>AuthProcess</servlet-name>
+        <url-pattern>/auth</url-pattern>
+    </servlet-mapping>
+
 </web-app>

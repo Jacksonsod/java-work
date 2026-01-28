@@ -4,11 +4,19 @@ import jakarta.servlet.ServletContext;
 import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
+import jakarta.servlet.http.HttpSession;
+
 import java.io.IOException;
 import java.io.PrintWriter;
 
 public class ResultServlet extends HttpServlet {
     public void doGet(HttpServletRequest req, HttpServletResponse res) throws IOException {
+        HttpSession session = req.getSession(false); // Get existing session
+        if (session == null || session.getAttribute("user") == null) {
+            // User is NOT logged in. Kick them out!
+            res.sendRedirect("login.html");
+            return; // Stop the code here
+        }
         ServletContext ctx = getServletContext();
 
         // 1. Retrieve votes
@@ -44,6 +52,7 @@ public class ResultServlet extends HttpServlet {
         out.println("<a href='index.html'>Vote Again</a>");
         out.println("<a href='results'>View Results</a>");
         out.println("<a href='reset'>Reset System</a>");
+        out.println("<a href='auth' style='float:right; color:#ff4d4d;'>Logout</a>");
         out.println("</div>");
 
         // Main Container
